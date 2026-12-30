@@ -1,0 +1,219 @@
+name: LabSure CI/CD & End-to-End QA Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+env:
+  MYSQL_DB: labsure_lims
+  MYSQL_USER: labsure_user
+  MYSQL_PASS: ci_labsure_pass_2026
+  MYSQL_ROOT: ci_root_pass_2026
+  JWT_SECRET: ci-pipeline-jwt-signing-secret-minimum-32-bytes-labsure
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # JOB 1: Build Frontend & Backend + Backend Integration Tests
+  # ---------------------------------------------------------------------------
+  build-and-unit-test:
+    name: Build & Backend Unit/Integration Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build & Test Spring Boot Backend (Quality Gate)
+        working-directory: backend
+        run: mvn clean verify -B
+
+      - name: Upload Backend Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jar
+          path: backend/target/labsure-lims-backend.jar
+
+      - name: Build React TypeScript Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Upload Frontend Dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
+  # ---------------------------------------------------------------------------
+  # JOB 2: Full E2E QA (Real MySQL 8 + API + JDBC + Headless Chrome UI + BDD)
+  # ---------------------------------------------------------------------------
+  e2e-qa-automation:
+    name: E2E QA (MySQL 8 + REST Assured + JDBC + Selenium + Cucumber)
+    needs: build-and-unit-test
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: labsure_lims
+          MYSQL_USER: labsure_user
+          MYSQL_PASSWORD: ci_labsure_pass_2026
+          MYSQL_ROOT_PASSWORD: ci_root_pass_2026
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -uroot -pci_root_pass_2026"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Google Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Download Backend JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: backend-jar
+          path: backend/target
+
+      - name: Download Frontend Dist
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
+      - name: Initialize MySQL 8 Schema & Seed Data
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -p${{ env.MYSQL_ROOT }} < database/schema.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -p${{ env.MYSQL_ROOT }} ${{ env.MYSQL_DB }} < database/seed.sql
+
+      - name: Start Backend (MySQL 8) & Frontend Preview
+        run: |
+          nohup java -jar backend/target/labsure-lims-backend.jar \
+            --spring.jpa.hibernate.ddl-auto=update \
+            --labsure.jwt.secret="${{ env.JWT_SECRET }}" \
+            --labsure.cors.allowed-origins="http://localhost:5173,http://127.0.0.1:5173" \
+            --spring.datasource.url="jdbc:mysql://127.0.0.1:3306/${{ env.MYSQL_DB }}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC" \
+            --spring.datasource.username="${{ env.MYSQL_USER }}" \
+            --spring.datasource.password="${{ env.MYSQL_PASS }}" \
+            > backend.log 2>&1 &
+
+          npx --yes vite preview --config frontend/vite.config.ts frontend --host 127.0.0.1 --port 5173 --strictPort > frontend.log 2>&1 &
+
+          echo "Waiting for backend health..."
+          for i in $(seq 1 45); do
+            if curl -sf http://127.0.0.1:8080/api/health | grep -q '"UP"'; then
+              echo "Backend is UP!"
+              break
+            fi
+            sleep 2
+          done
+          curl -sf http://127.0.0.1:8080/api/health
+
+          echo "Waiting for frontend..."
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:5173/ > /dev/null; then
+              echo "Frontend is UP!"
+              break
+            fi
+            sleep 1
+          done
+
+      - name: Run REST Assured API Suite (Quality Gate)
+        working-directory: qa-automation
+        run: |
+          mvn test -B -DsuiteXmlFile=testng-api.xml \
+            -Dapi.base.url=http://127.0.0.1:8080/api
+
+      - name: Run JDBC Database Integrity & Reconciliation Suite (Quality Gate)
+        working-directory: qa-automation
+        run: |
+          mvn test -B -DsuiteXmlFile=testng-db.xml \
+            -Dapi.base.url=http://127.0.0.1:8080/api \
+            -Ddb.url="jdbc:mysql://127.0.0.1:3306/${{ env.MYSQL_DB }}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC" \
+            -Ddb.user="${{ env.MYSQL_USER }}" \
+            -Ddb.password="${{ env.MYSQL_PASS }}"
+
+      - name: Run Selenium TestNG UI & Cucumber BDD Suites
+        working-directory: qa-automation
+        run: |
+          mvn test -B -DsuiteXmlFile=testng-ui.xml \
+            -Dbase.url=http://127.0.0.1:5173 \
+            -Dapi.base.url=http://127.0.0.1:8080/api \
+            -Dheadless=true \
+            -Dbrowser=chrome
+          mvn test -B -DsuiteXmlFile=testng-bdd.xml \
+            -Dbase.url=http://127.0.0.1:5173 \
+            -Dapi.base.url=http://127.0.0.1:8080/api \
+            -Dheadless=true \
+            -Dbrowser=chrome
+
+      - name: Run SQL Validation Queries Report
+        if: always()
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u${{ env.MYSQL_USER }} -p${{ env.MYSQL_PASS }} ${{ env.MYSQL_DB }} < database/validation_queries.sql > sql-validation-report.txt 2>&1 || true
+
+      - name: Generate Allure HTML Report
+        if: always()
+        working-directory: qa-automation
+        run: mvn allure:report -B || true
+
+      - name: Upload QA Artifacts (Allure, TestNG, Screenshots, Logs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-reports-and-evidence
+          path: |
+            qa-automation/target/allure-report
+            qa-automation/target/surefire-reports
+            qa-automation/target/cucumber-report.html
+            qa-automation/screenshots
+            sql-validation-report.txt
+            backend.log
+            frontend.log
+
+      - name: Deploy Allure Report to GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: qa-automation/target/allure-report
+          publish_branch: gh-pages
+          keep_files: false
