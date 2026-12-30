@@ -1,0 +1,36 @@
+<div>POST to http://127.0.0.1:8080/api/samples</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;sampleType&quot;: &quot;Water&quot;,
+    &quot;sampleName&quot;: &quot;JDBC Reconcile Sample 1798615238301&quot;,
+    &quot;receivedDate&quot;: &quot;2026-12-30&quot;,
+    &quot;priority&quot;: &quot;MEDIUM&quot;,
+    &quot;clientReference&quot;: &quot;DB Recon Client&quot;,
+    &quot;laboratoryId&quot;: 3
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiI1NzJjYzZjMS01ODc5LTRhOGMtYWNmNC1iYTZjODAyMmZhMzQiLCJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iXSwiaWF0IjoxNzk4NjE1MjM3LCJleHAiOjE3OTg3MDE2Mzd9.JfWBmrfrvCNkfG8wyH9b9746KOeN5MwkDrZDhPSIzvRf1vxgGwbhC8uOAxDuxJ9r</div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://127.0.0.1:8080/api/samples&#39; -H &#39;Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiI1NzJjYzZjMS01ODc5LTRhOGMtYWNmNC1iYTZjODAyMmZhMzQiLCJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iXSwiaWF0IjoxNzk4NjE1MjM3LCJleHAiOjE3OTg3MDE2Mzd9.JfWBmrfrvCNkfG8wyH9b9746KOeN5MwkDrZDhPSIzvRf1vxgGwbhC8uOAxDuxJ9r&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;sampleType&quot;: &quot;Water&quot;,
+    &quot;sampleName&quot;: &quot;JDBC Reconcile Sample 1798615238301&quot;,
+    &quot;receivedDate&quot;: &quot;2026-12-30&quot;,
+    &quot;priority&quot;: &quot;MEDIUM&quot;,
+    &quot;clientReference&quot;: &quot;DB Recon Client&quot;,
+    &quot;laboratoryId&quot;: 3
+}&#39;
+    </div>
+

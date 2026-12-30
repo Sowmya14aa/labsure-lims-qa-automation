@@ -1,0 +1,38 @@
+<div>POST to http://127.0.0.1:8080/api/samples</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;description&quot;: &quot;Automated end-to-end API workflow test&quot;,
+    &quot;clientReference&quot;: &quot;REST Assured QA&quot;,
+    &quot;sampleName&quot;: &quot;API Lifecycle Grain 1798615233489&quot;,
+    &quot;laboratoryId&quot;: 3,
+    &quot;priority&quot;: &quot;HIGH&quot;,
+    &quot;receivedDate&quot;: &quot;2026-12-30&quot;,
+    &quot;sampleType&quot;: &quot;Food&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiI5M2U3YjZjYy00ZTA0LTQyMGUtYmZlOC1lYmNlNWEzYmY3MWQiLCJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iXSwiaWF0IjoxNzk4NjE1MjMyLCJleHAiOjE3OTg3MDE2MzJ9.V5Ub98zV9IawHRiTE9pI1KcibGtipDGyo08k2gM1WZ-oWb-R6suC47-sTWxZCBzS</div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://127.0.0.1:8080/api/samples&#39; -H &#39;Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiI5M2U3YjZjYy00ZTA0LTQyMGUtYmZlOC1lYmNlNWEzYmY3MWQiLCJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iXSwiaWF0IjoxNzk4NjE1MjMyLCJleHAiOjE3OTg3MDE2MzJ9.V5Ub98zV9IawHRiTE9pI1KcibGtipDGyo08k2gM1WZ-oWb-R6suC47-sTWxZCBzS&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;description&quot;: &quot;Automated end-to-end API workflow test&quot;,
+    &quot;clientReference&quot;: &quot;REST Assured QA&quot;,
+    &quot;sampleName&quot;: &quot;API Lifecycle Grain 1798615233489&quot;,
+    &quot;laboratoryId&quot;: 3,
+    &quot;priority&quot;: &quot;HIGH&quot;,
+    &quot;receivedDate&quot;: &quot;2026-12-30&quot;,
+    &quot;sampleType&quot;: &quot;Food&quot;
+}&#39;
+    </div>
+

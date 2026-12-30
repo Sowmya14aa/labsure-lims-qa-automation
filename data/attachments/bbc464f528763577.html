@@ -1,0 +1,30 @@
+<div>POST to http://127.0.0.1:8080/api/results</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;assignmentId&quot;: 8,
+    &quot;measuredValue&quot;: &quot;11.2&quot;,
+    &quot;parameterId&quot;: 5
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiI0YzdjM2U0YS0xNDZhLTQwNjktYjM2OS1jYWUxY2Q4NGY0OWEiLCJzdWIiOiJ0ZWNobmljaWFuIiwicm9sZXMiOlsiUk9MRV9URUNITklDSUFOIl0sImlhdCI6MTc5ODYxNTIzMiwiZXhwIjoxNzk4NzAxNjMyfQ.IZ72f3PsIiOHQCma6zQdNepMgMUC_9S3_F7nmFptKPLtrEZSQkZGUeFMl62ZJHjM</div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://127.0.0.1:8080/api/results&#39; -H &#39;Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiI0YzdjM2U0YS0xNDZhLTQwNjktYjM2OS1jYWUxY2Q4NGY0OWEiLCJzdWIiOiJ0ZWNobmljaWFuIiwicm9sZXMiOlsiUk9MRV9URUNITklDSUFOIl0sImlhdCI6MTc5ODYxNTIzMiwiZXhwIjoxNzk4NzAxNjMyfQ.IZ72f3PsIiOHQCma6zQdNepMgMUC_9S3_F7nmFptKPLtrEZSQkZGUeFMl62ZJHjM&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;assignmentId&quot;: 8,
+    &quot;measuredValue&quot;: &quot;11.2&quot;,
+    &quot;parameterId&quot;: 5
+}&#39;
+    </div>
+

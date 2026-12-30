@@ -1,0 +1,219 @@
+<div>Status code 200 </div>
+
+
+<h4>Body</h4>
+<div>
+    <pre class="preformated-text">
+[
+    {
+        &quot;id&quot;: 2,
+        &quot;code&quot;: &quot;FS-NUT&quot;,
+        &quot;name&quot;: &quot;Food Composition Analysis&quot;,
+        &quot;description&quot;: &quot;Synthetic moisture, ash, protein, and pH checks&quot;,
+        &quot;active&quot;: true,
+        &quot;parameters&quot;: [
+            {
+                &quot;id&quot;: 5,
+                &quot;categoryId&quot;: 2,
+                &quot;parameterCode&quot;: &quot;FS_MOIST&quot;,
+                &quot;name&quot;: &quot;Moisture Content&quot;,
+                &quot;unit&quot;: &quot;%&quot;,
+                &quot;referenceMin&quot;: 0.0000,
+                &quot;referenceMax&quot;: 14.0000,
+                &quot;referenceText&quot;: &quot;&lt;= 14.0 %&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            },
+            {
+                &quot;id&quot;: 6,
+                &quot;categoryId&quot;: 2,
+                &quot;parameterCode&quot;: &quot;FS_ASH&quot;,
+                &quot;name&quot;: &quot;Ash Content&quot;,
+                &quot;unit&quot;: &quot;%&quot;,
+                &quot;referenceMin&quot;: 0.1000,
+                &quot;referenceMax&quot;: 5.0000,
+                &quot;referenceText&quot;: &quot;0.1 - 5.0 %&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            },
+            {
+                &quot;id&quot;: 7,
+                &quot;categoryId&quot;: 2,
+                &quot;parameterCode&quot;: &quot;FS_PROT&quot;,
+                &quot;name&quot;: &quot;Protein Content&quot;,
+                &quot;unit&quot;: &quot;%&quot;,
+                &quot;referenceMin&quot;: 5.0000,
+                &quot;referenceMax&quot;: 30.0000,
+                &quot;referenceText&quot;: &quot;5.0 - 30.0 %&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            }
+        ]
+    },
+    {
+        &quot;id&quot;: 4,
+        &quot;code&quot;: &quot;ENV-SOIL&quot;,
+        &quot;name&quot;: &quot;Soil Composition Screen&quot;,
+        &quot;description&quot;: &quot;Synthetic soil acidity, conductivity, and organic matter&quot;,
+        &quot;active&quot;: true,
+        &quot;parameters&quot;: [
+            {
+                &quot;id&quot;: 11,
+                &quot;categoryId&quot;: 4,
+                &quot;parameterCode&quot;: &quot;SOIL_PH&quot;,
+                &quot;name&quot;: &quot;Soil pH&quot;,
+                &quot;unit&quot;: &quot;pH&quot;,
+                &quot;referenceMin&quot;: 5.5000,
+                &quot;referenceMax&quot;: 7.8000,
+                &quot;referenceText&quot;: &quot;5.5 - 7.8 pH&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            },
+            {
+                &quot;id&quot;: 12,
+                &quot;categoryId&quot;: 4,
+                &quot;parameterCode&quot;: &quot;SOIL_EC&quot;,
+                &quot;name&quot;: &quot;Electrical Conductivity&quot;,
+                &quot;unit&quot;: &quot;dS/m&quot;,
+                &quot;referenceMin&quot;: 0.1000,
+                &quot;referenceMax&quot;: 2.0000,
+                &quot;referenceText&quot;: &quot;0.1 - 2.0 dS/m&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            },
+            {
+                &quot;id&quot;: 13,
+                &quot;categoryId&quot;: 4,
+                &quot;parameterCode&quot;: &quot;SOIL_OM&quot;,
+                &quot;name&quot;: &quot;Organic Matter&quot;,
+                &quot;unit&quot;: &quot;%&quot;,
+                &quot;referenceMin&quot;: 1.5000,
+                &quot;referenceMax&quot;: 8.0000,
+                &quot;referenceText&quot;: &quot;1.5 - 8.0 %&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            }
+        ]
+    },
+    {
+        &quot;id&quot;: 3,
+        &quot;code&quot;: &quot;MAT-TEN&quot;,
+        &quot;name&quot;: &quot;Tensile &amp; Hardness Profile&quot;,
+        &quot;description&quot;: &quot;Synthetic mechanical material testing metrics&quot;,
+        &quot;active&quot;: true,
+        &quot;parameters&quot;: [
+            {
+                &quot;id&quot;: 8,
+                &quot;categoryId&quot;: 3,
+                &quot;parameterCode&quot;: &quot;MAT_TEN&quot;,
+                &quot;name&quot;: &quot;Tensile Strength&quot;,
+                &quot;unit&quot;: &quot;MPa&quot;,
+                &quot;referenceMin&quot;: 250.0000,
+                &quot;referenceMax&quot;: 650.0000,
+                &quot;referenceText&quot;: &quot;250 - 650 MPa&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            },
+            {
+                &quot;id&quot;: 9,
+                &quot;categoryId&quot;: 3,
+                &quot;parameterCode&quot;: &quot;MAT_ELONG&quot;,
+                &quot;name&quot;: &quot;Elongation at Break&quot;,
+                &quot;unit&quot;: &quot;%&quot;,
+                &quot;referenceMin&quot;: 10.0000,
+                &quot;referenceMax&quot;: 40.0000,
+                &quot;referenceText&quot;: &quot;10 - 40 %&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            },
+            {
+                &quot;id&quot;: 10,
+                &quot;categoryId&quot;: 3,
+                &quot;parameterCode&quot;: &quot;MAT_HARD&quot;,
+                &quot;name&quot;: &quot;Rockwell Hardness&quot;,
+                &quot;unit&quot;: &quot;HRB&quot;,
+                &quot;referenceMin&quot;: 60.0000,
+                &quot;referenceMax&quot;: 98.0000,
+                &quot;referenceText&quot;: &quot;60 - 98 HRB&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            }
+        ]
+    },
+    {
+        &quot;id&quot;: 1,
+        &quot;code&quot;: &quot;WQ-CHEM&quot;,
+        &quot;name&quot;: &quot;Water Chemistry Panel&quot;,
+        &quot;description&quot;: &quot;Synthetic physicochemical water quality indicators&quot;,
+        &quot;active&quot;: true,
+        &quot;parameters&quot;: [
+            {
+                &quot;id&quot;: 1,
+                &quot;categoryId&quot;: 1,
+                &quot;parameterCode&quot;: &quot;WQ_PH&quot;,
+                &quot;name&quot;: &quot;pH Level&quot;,
+                &quot;unit&quot;: &quot;pH&quot;,
+                &quot;referenceMin&quot;: 6.5000,
+                &quot;referenceMax&quot;: 8.5000,
+                &quot;referenceText&quot;: &quot;6.5 - 8.5 pH&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            },
+            {
+                &quot;id&quot;: 2,
+                &quot;categoryId&quot;: 1,
+                &quot;parameterCode&quot;: &quot;WQ_TDS&quot;,
+                &quot;name&quot;: &quot;Total Dissolved Solids&quot;,
+                &quot;unit&quot;: &quot;mg/L&quot;,
+                &quot;referenceMin&quot;: 0.0000,
+                &quot;referenceMax&quot;: 500.0000,
+                &quot;referenceText&quot;: &quot;&lt; 500 mg/L&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            },
+            {
+                &quot;id&quot;: 3,
+                &quot;categoryId&quot;: 1,
+                &quot;parameterCode&quot;: &quot;WQ_TURB&quot;,
+                &quot;name&quot;: &quot;Turbidity&quot;,
+                &quot;unit&quot;: &quot;NTU&quot;,
+                &quot;referenceMin&quot;: 0.0000,
+                &quot;referenceMax&quot;: 5.0000,
+                &quot;referenceText&quot;: &quot;&lt; 5.0 NTU&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            },
+            {
+                &quot;id&quot;: 4,
+                &quot;categoryId&quot;: 1,
+                &quot;parameterCode&quot;: &quot;WQ_HARD&quot;,
+                &quot;name&quot;: &quot;Total Hardness (CaCO3)&quot;,
+                &quot;unit&quot;: &quot;mg/L&quot;,
+                &quot;referenceMin&quot;: 50.0000,
+                &quot;referenceMax&quot;: 300.0000,
+                &quot;referenceText&quot;: &quot;50 - 300 mg/L&quot;,
+                &quot;dataType&quot;: &quot;NUMERIC&quot;,
+                &quot;mandatory&quot;: true
+            }
+        ]
+    }
+]    </pre>
+</div>
+
+<h4>Headers</h4>
+<div>
+        <div>X-Frame-Options: DENY</div>
+        <div>Transfer-Encoding: chunked</div>
+        <div>Keep-Alive: timeout=60</div>
+        <div>Cache-Control: no-cache, no-store, max-age=0, must-revalidate</div>
+        <div>X-Content-Type-Options: nosniff</div>
+        <div>Connection: keep-alive</div>
+        <div>Vary: Access-Control-Request-Headers</div>
+        <div>Pragma: no-cache</div>
+        <div>Expires: 0</div>
+        <div>X-XSS-Protection: 0</div>
+        <div>Date: Wed, 30 Dec 2026 07:20:33 GMT</div>
+        <div>Content-Type: application/json</div>
+</div>
+
+
