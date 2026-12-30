@@ -1,0 +1,45 @@
+# Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# QA Automation outputs (keep docs/screenshots and sample reports explicitly)
+qa-automation/target/
+qa-automation/test-output/
+qa-automation/allure-results/
+qa-automation/allure-report/
+qa-automation/screenshots/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & Temp
+logs/
+tmp/
+.tools/
