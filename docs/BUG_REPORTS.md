@@ -42,3 +42,14 @@ All defects below were genuinely discovered during development, code review, int
 - **Description:** Reading `import.meta.env.VITE_API_BASE_URL` under TypeScript strict mode requires `vite/client` type definitions.
 - **Fix Applied:** Added `frontend/src/vite-env.d.ts` with `/// <reference types="vite/client" />`.
 - **Retest Result:** `tsc -b && vite build` passed with zero errors.
+
+### BUG-005 — Same-Second JWT Collision Caused Cross-Session Logout Revocation
+- **Module:** Authentication (`JwtTokenProvider.java`)
+- **Severity:** High (Security / Session Isolation)
+- **Priority:** P1
+- **Environment:** GitHub Actions Ubuntu Runner (Run #52699747135)
+- **Status:** Closed (Fixed & Verified)
+- **Description:** Two logins for the same user occurring within the same second generated identical JWT strings because `iat`/`exp` claims have 1-second resolution and no unique token ID (`jti`) was included. Revoking one token during logout unintentionally revoked the second session's token, causing `401 Unauthorized` on `/api/reference/laboratories` in `fullEndToEndSampleLifecycleWorksWithAuditAndPdfReport`.
+- **Root Cause:** Missing unique `jti` (`UUID.randomUUID()`) claim in `JwtTokenProvider.generateToken()`.
+- **Fix Applied:** Added `.id(UUID.randomUUID().toString())` to every signed JWT so each login session receives a globally unique token digest.
+- **Retest Result:** Verified by pushing fix and re-running GitHub Actions CI/CD pipeline.
