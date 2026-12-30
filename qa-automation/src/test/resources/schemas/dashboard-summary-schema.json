@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DashboardSummaryResponse",
+  "type": "object",
+  "required": [
+    "totalSamples", "pendingSamples", "assignedSamples", "inProgressSamples",
+    "submittedResults", "approvedResults", "rejectedResults", "completedSamples",
+    "generatedReports", "statusDistribution", "monthlyRegistrations", "technicianWorkload"
+  ],
+  "properties": {
+    "totalSamples": { "type": "integer", "minimum": 0 },
+    "pendingSamples": { "type": "integer", "minimum": 0 },
+    "submittedResults": { "type": "integer", "minimum": 0 },
+    "approvedResults": { "type": "integer", "minimum": 0 },
+    "rejectedResults": { "type": "integer", "minimum": 0 },
+    "statusDistribution": { "type": "object" },
+    "monthlyRegistrations": { "type": "array" },
+    "technicianWorkload": { "type": "array" }
+  }
+}

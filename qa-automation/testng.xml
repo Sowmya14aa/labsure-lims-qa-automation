@@ -1,0 +1,21 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="LabSure Full QA Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.labsure.qa.listeners.TestListener"/>
+    </listeners>
+    <test name="API Automation Tests">
+        <packages>
+            <package name="com.labsure.qa.api"/>
+        </packages>
+    </test>
+    <test name="UI Automation Tests (Selenium + TestNG)">
+        <packages>
+            <package name="com.labsure.qa.ui"/>
+        </packages>
+    </test>
+    <test name="Cucumber BDD Scenarios">
+        <classes>
+            <class name="com.labsure.qa.bdd.CucumberTestRunner"/>
+        </classes>
+    </test>
+</suite>

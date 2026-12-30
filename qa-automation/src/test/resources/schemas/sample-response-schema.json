@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SampleResponse",
+  "type": "object",
+  "required": ["id", "sampleCode", "sampleName", "sampleType", "clientReference", "receivedDate", "priority", "status", "laboratoryId"],
+  "properties": {
+    "id": { "type": "integer" },
+    "sampleCode": { "type": "string", "pattern": "^[A-Z]+-[0-9]{4}-[0-9]{4,}$" },
+    "sampleName": { "type": "string", "minLength": 1 },
+    "sampleType": { "type": "string" },
+    "clientReference": { "type": "string" },
+    "receivedDate": { "type": "string" },
+    "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+    "status": {
+      "type": "string",
+      "enum": ["REGISTERED", "ASSIGNED", "IN_PROGRESS", "SUBMITTED_FOR_REVIEW", "APPROVED", "REJECTED", "COMPLETED"]
+    },
+    "laboratoryId": { "type": "integer" }
+  }
+}
