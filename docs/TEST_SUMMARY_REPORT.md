@@ -5,11 +5,13 @@
 **Release Readiness Verdict:** **PASS** (All automated quality gates verified green; zero open Critical/High defects)
 
 ## 1. Execution Metrics
-- **Automated Tests Executed Locally:** `37` (`37` Passed, `0` Failed, `0` Skipped — **100% pass rate**)
-- **Manual Test Cases Documented:** `65` across Authentication, RBAC, Samples, Assignments, Results, Approvals, Reports, Audit Logs, Dashboard, Users, Settings, UI Responsiveness, and Database Integrity
-- **SQL Validation Queries Authored:** `20` (in `database/validation_queries.sql`)
+- **Automated Tests Verified in CI/CD (MySQL 8.0 + Headless Chrome):** `43` (`43` Passed, `0` Failed, `0` Skipped — **100% pass rate**)
+- **GitHub Actions Run:** https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/runs/52701789615
+- **Allure HTML Report:** https://sowmya14aa.github.io/labsure-lims-qa-automation/
+- **Manual Test Cases Documented:** `65` across all modules
+- **SQL Validation Queries Authored:** `20` (executed in CI against MySQL 8.0)
 - **Postman Requests Authored:** `12` chained requests with automated test scripts
-- **Real Defects Found & Closed:** `4` (`BUG-001` through `BUG-004`, all closed & retested)
+- **Real Defects Found & Closed:** `5` (`BUG-001` through `BUG-005`, all closed & retested)
 
 ## 2. Test Coverage by Layer
 | Layer | Coverage Highlights |

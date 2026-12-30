@@ -57,15 +57,16 @@ The repository intentionally separates two independently understandable componen
 
 ## 3. Verified QA Execution Results
 
-| Test Suite | Tests Run | Passed | Failed | Skipped |
-|---|---:|---:|---:|---:|
-| Backend Integration (`Spring Boot MockMvc`) | 5 | 5 | 0 | 0 |
-| REST Assured API + JSON Schema Suite | 11 | 11 | 0 | 0 |
-| Selenium WebDriver + TestNG UI Suite | 13 | 13 | 0 | 0 |
-| Cucumber BDD Suite (5 Feature Files) | 8 | 8 | 0 | 0 |
-| **Total Local Verified Execution** | **37** | **37** | **0** | **0** |
+**GitHub Actions Run:** [Run #52701789615 (PASSED)](https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/runs/52701789615) — executed on Ubuntu with **MySQL 8.0** service container and headless Chrome.
 
-> Real **MySQL 8.0** JDBC integrity checks (`testng-db.xml`) and all 20 SQL validation queries execute automatically inside [GitHub Actions CI/CD](https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions).
+| Test Suite | Tests Run | Passed | Failed | Skipped | CI Duration |
+|---|---:|---:|---:|---:|---:|
+| Backend Integration (`Spring Boot MockMvc`) | 5 | 5 | 0 | 0 | ~11 s |
+| REST Assured API + JSON Schema Suite | 11 | 11 | 0 | 0 | 4.20 s |
+| JDBC Database Integrity & Reconciliation (**MySQL 8.0**) | 6 | 6 | 0 | 0 | 1.90 s |
+| Selenium WebDriver + TestNG UI Suite (Headless Chrome) | 13 | 13 | 0 | 0 | 37.13 s |
+| Cucumber BDD Suite (5 Feature Files) | 8 | 8 | 0 | 0 | 13.15 s |
+| **Total Verified in CI/CD** | **43** | **43** | **0** | **0** | **3m 25s (total)** |
 
 ---
 
@@ -74,9 +75,9 @@ The repository intentionally separates two independently understandable componen
 | Resource | Link / Status |
 |---|---|
 | **GitHub Repository** | https://github.com/Sowmya14aa/labsure-lims-qa-automation |
-| **GitHub Actions CI/CD** | https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions |
-| **Allure Report (GitHub Pages)** | Published automatically on push to `main` (see [Actions](https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions)) |
-| **Live Web App / Swagger API** | Deployment configs ready (`render.yaml`, `frontend/vercel.json`, `docker-compose.yml`); requires hosting account authorization to publish live cloud instances |
+| **GitHub Actions CI/CD (Verified Green)** | https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/runs/52701789615 |
+| **Allure HTML Report (GitHub Pages)** | https://sowmya14aa.github.io/labsure-lims-qa-automation/ |
+| **Live Web App / Swagger API** | Deployment manifests ready (`render.yaml`, `frontend/vercel.json`, `docker-compose.yml`); requires hosting account authorization to publish live cloud instances |
 
 ---
 
