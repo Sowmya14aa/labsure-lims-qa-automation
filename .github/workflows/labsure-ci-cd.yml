@@ -103,6 +103,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install Google Chrome
         uses: browser-actions/setup-chrome@v1
@@ -135,26 +137,37 @@ jobs:
             --spring.datasource.password="${{ env.MYSQL_PASS }}" \
             > backend.log 2>&1 &
 
-          npx --yes vite preview --config frontend/vite.config.ts frontend --host 127.0.0.1 --port 5173 --strictPort > frontend.log 2>&1 &
+          (cd frontend && npm ci --prefer-offline --no-audit && nohup npx vite preview --host 127.0.0.1 --port 5173 --strictPort > ../frontend.log 2>&1 &)
 
           echo "Waiting for backend health..."
+          BACKEND_OK=false
           for i in $(seq 1 45); do
             if curl -sf http://127.0.0.1:8080/api/health | grep -q '"UP"'; then
               echo "Backend is UP!"
+              BACKEND_OK=true
               break
             fi
             sleep 2
           done
-          curl -sf http://127.0.0.1:8080/api/health
+          if [ "$BACKEND_OK" != "true" ]; then
+            cat backend.log
+            exit 1
+          fi
 
           echo "Waiting for frontend..."
-          for i in $(seq 1 30); do
+          FRONTEND_OK=false
+          for i in $(seq 1 45); do
             if curl -sf http://127.0.0.1:5173/ > /dev/null; then
               echo "Frontend is UP!"
+              FRONTEND_OK=true
               break
             fi
-            sleep 1
+            sleep 2
           done
+          if [ "$FRONTEND_OK" != "true" ]; then
+            cat frontend.log
+            exit 1
+          fi
 
       - name: Run REST Assured API Suite (Quality Gate)
         working-directory: qa-automation
