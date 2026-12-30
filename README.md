@@ -1,11 +1,12 @@
 <div align="center">
 
 # LabSure — Laboratory Information Management System (LIMS)
-### with Independent End-to-End Java QA Automation Framework
+### End-to-End Web Application + Automated Software Testing (QA) Portfolio Project
 
-A production-style full-stack Laboratory Information Management System paired with a decoupled **Selenium WebDriver, TestNG, Cucumber BDD, REST Assured, JDBC, Allure Reports, Docker & GitHub Actions** quality assurance framework.
+**A real-world laboratory sample tracking system paired with an independent Java automation suite that tests the UI, REST APIs, and MySQL database — automatically on every push.**
 
 [![CI/CD Pipeline](https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/workflows/labsure-ci-cd.yml/badge.svg)](https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/workflows/labsure-ci-cd.yml)
+![Automated Tests](https://img.shields.io/badge/Automated%20Tests-43%20Passed%20(100%25)-brightgreen)
 ![Java 17/21](https://img.shields.io/badge/Java-17%20%2F%2021-blue)
 ![Spring Boot 3.4](https://img.shields.io/badge/Spring%20Boot-3.4.2-6DB33F)
 ![React 18 + TS](https://img.shields.io/badge/React%2018-TypeScript-61DAFB)
@@ -13,217 +14,283 @@ A production-style full-stack Laboratory Information Management System paired wi
 ![Selenium 4](https://img.shields.io/badge/Selenium-4.27.0-43B02A)
 ![REST Assured](https://img.shields.io/badge/REST%20Assured-5.5.0-009688)
 
+**[Live Allure Test Report](https://sowmya14aa.github.io/labsure-lims-qa-automation/) · [Verified CI/CD Run (43/43 Passed)](https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/runs/52701789615) · [Documentation](docs/)**
+
 </div>
 
 ---
 
-## 1. Project Overview & Business Problem
+## 1. What Is This Project? (In Simple Words)
 
-Analytical laboratories handle high-stakes sample workflows where spreadsheets and manual handoffs cause duplicate IDs, untracked status changes, unauthorized result approvals, and missing audit history.
+Imagine a real testing lab that checks **drinking water, food quality, soil, or metal strength**. Every day, dozens of samples arrive from different clients.
 
-**LabSure** models a realistic internal enterprise LIMS managing the complete lifecycle:
+If a lab tracks samples in Excel spreadsheets, big mistakes happen:
+- Two samples accidentally get the same ID.
+- Nobody knows who is currently testing a sample.
+- A technician might accidentally approve their **own** test results.
+- Past edits disappear with no history.
+
+**LabSure solves this.** It is a web application that tracks a laboratory sample from the moment it walks through the door until its final signed PDF report is ready:
 
 ```
-REGISTERED → ASSIGNED → IN_PROGRESS → SUBMITTED_FOR_REVIEW → APPROVED / REJECTED → COMPLETED
+1. REGISTERED            →  Admin logs the new sample (gets unique ID like LS-2026-0001)
+2. ASSIGNED              →  Admin assigns it to a Laboratory Technician
+3. IN PROGRESS           →  Technician starts testing and enters measured values
+4. SUBMITTED FOR REVIEW  →  Technician sends completed results to a Reviewer
+5. APPROVED / REJECTED   →  Reviewer checks the work (cannot approve your own test!)
+                            • If rejected → must give a clear reason → goes back for retest
+                            • If approved → locked so no one can quietly change it
+6. COMPLETED             →  Official PDF Certificate is generated and downloaded
 ```
 
-The repository intentionally separates two independently understandable components:
-1. **The Web Application** (`backend/` + `frontend/` + `database/`) — Spring Boot 3.4 REST API, React 18/TypeScript dashboard, OpenPDF reporting, and normalized MySQL 8 schema.
-2. **The Independent QA Automation Framework** (`qa-automation/` + `postman/`) — Black-box UI, API, and database testing with Allure Reports and failure screenshots.
+Every single action is saved in an **Audit Log** (who did what, when, and what changed).
 
-> **Disclaimer:** All sample records, reference ranges, and test results are **synthetic demonstration data** for software engineering and QA portfolio purposes only.
+**AND the second half of this project is a separate QA Automation Framework** — a robot testing suite written in **Java** that acts like a real user clicking buttons in Chrome, sends API requests directly to the server, checks the MySQL database rows, and publishes a visual **Allure Test Report** automatically on GitHub Actions.
+
+> **Note:** All sample names, lab readings, and accounts in this project are **100% synthetic demo data** created purely for learning and software quality assurance demonstration. They are **not** real medical or clinical data.
 
 ---
 
-## 2. Application Screenshots
+## 2. Live Links
 
-| Login & Demo Accounts | Live Laboratory Dashboard |
+| Resource | Link | Status |
+|---|---|---|
+| **GitHub Repository** | https://github.com/Sowmya14aa/labsure-lims-qa-automation | Live (`HTTP 200`) |
+| **Interactive Allure Test Report** | https://sowmya14aa.github.io/labsure-lims-qa-automation/ | Live (`HTTP 200`) |
+| **Verified CI/CD Pipeline Run** | https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/runs/52701789615 | Passed (`43/43` tests) |
+| **Hosted Web App & Swagger API** | Deployment configs ready ([render.yaml](render.yaml), [frontend/vercel.json](frontend/vercel.json), [docker-compose.yml](docker-compose.yml)) | Pending cloud account link (Railway / Vercel / Render) |
+
+---
+
+## 3. Application Screenshots
+
+All screenshots below are real captures from the running LabSure application and Swagger API docs:
+
+| Login Page (with Demo Accounts) | Live Laboratory Dashboard |
 |---|---|
 | ![LabSure Login](docs/screenshots/01-login.png) | ![LabSure Dashboard](docs/screenshots/02-dashboard.png) |
 
-| Sample Management | Register Sample |
+| Sample Listing, Search & Filters | Register New Sample |
 |---|---|
 | ![Samples Table](docs/screenshots/03-samples.png) | ![Register Sample](docs/screenshots/04-register-sample.png) |
 
-| Result Review & Approvals | Laboratory Reports |
+| Result Review & Approvals | Laboratory PDF Reports |
 |---|---|
 | ![Approvals Queue](docs/screenshots/05-approvals.png) | ![Reports](docs/screenshots/06-reports.png) |
 
-| Immutable Audit Trail | Swagger / OpenAPI 3 Docs |
+| Immutable Audit Trail | Swagger / OpenAPI 3 Documentation |
 |---|---|
 | ![Audit Logs](docs/screenshots/07-audit-logs.png) | ![Swagger UI](docs/screenshots/08-swagger-ui.png) |
 
 ---
 
-## 3. Verified QA Execution Results
+## 4. Tech Stack Explained Simply
 
-**GitHub Actions Run:** [Run #52701789615 (PASSED)](https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/runs/52701789615) — executed on Ubuntu with **MySQL 8.0** service container and headless Chrome.
+If you are new to these tools, here is **what each technology is and why we used it** in LabSure:
 
-| Test Suite | Tests Run | Passed | Failed | Skipped | CI Duration |
-|---|---:|---:|---:|---:|---:|
-| Backend Integration (`Spring Boot MockMvc`) | 5 | 5 | 0 | 0 | ~11 s |
-| REST Assured API + JSON Schema Suite | 11 | 11 | 0 | 0 | 4.20 s |
-| JDBC Database Integrity & Reconciliation (**MySQL 8.0**) | 6 | 6 | 0 | 0 | 1.90 s |
-| Selenium WebDriver + TestNG UI Suite (Headless Chrome) | 13 | 13 | 0 | 0 | 37.13 s |
-| Cucumber BDD Suite (5 Feature Files) | 8 | 8 | 0 | 0 | 13.15 s |
-| **Total Verified in CI/CD** | **43** | **43** | **0** | **0** | **3m 25s (total)** |
-
----
-
-## 4. Live Links & Verification Status
-
-| Resource | Link / Status |
+### Frontend (What the User Sees)
+| Tool | Plain-English Role |
 |---|---|
-| **GitHub Repository** | https://github.com/Sowmya14aa/labsure-lims-qa-automation |
-| **GitHub Actions CI/CD (Verified Green)** | https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/runs/52701789615 |
-| **Allure HTML Report (GitHub Pages)** | https://sowmya14aa.github.io/labsure-lims-qa-automation/ |
-| **Live Web App / Swagger API** | Deployment manifests ready (`render.yaml`, `frontend/vercel.json`, `docker-compose.yml`); requires hosting account authorization to publish live cloud instances |
+| **React 18** | Builds interactive screens (Dashboard, Forms, Tables, Modals) as reusable components. |
+| **TypeScript** | Adds type safety on top of JavaScript so bugs are caught while coding, not in production. |
+| **Vite 6** | Super-fast build and development server for React. |
+| **Tailwind CSS** | Styles the app cleanly so it looks professional on desktop, tablet, and mobile. |
+| **Axios** | Sends HTTP requests from React to the Java backend and automatically attaches login tokens. |
+| **React Router 6** | Manages page navigation and blocks unauthorized users from restricted pages. |
+| **Recharts** | Draws live charts on the Dashboard (pie chart for sample statuses, bar chart for monthly registrations). |
 
----
-
-## 3. Technology Stack
-
-| Layer | Technologies |
+### Backend (The Brain & Business Rules)
+| Tool | Plain-English Role |
 |---|---|
-| **Frontend** | React 18.3, TypeScript 5.7, Vite 6.0, Tailwind CSS 3.4, Axios, React Router 6, Recharts, Lucide Icons |
-| **Backend** | Java 17 target (JDK 21 LTS), Spring Boot 3.4.2, Spring Web, Spring Data JPA, Spring Security, JJWT 0.12.6, Bean Validation, springdoc OpenAPI 3, OpenPDF 2.0.3, Actuator |
-| **Database** | MySQL 8.0 (13 normalized tables with PK/FK/UK/CHECK/Indexes) + optional H2 MySQL-mode demo profile |
-| **UI Automation** | Java, Selenium WebDriver 4.27 (Selenium Manager), TestNG 7.10, Cucumber BDD 7.20, Page Object Model |
-| **API Automation** | REST Assured 5.5, JSON Schema Validator, Postman Collection (12 chained requests) |
-| **Database Testing** | Java JDBC (`PreparedStatement`), 20 SQL Validation Queries (`database/validation_queries.sql`) |
-| **Reporting** | Allure Reports 2.29, TestNG Surefire Reports, Cucumber HTML Report, Screenshots on Failure |
-| **DevOps** | Docker (multi-stage), Docker Compose, GitHub Actions CI/CD (MySQL 8 service container) |
+| **Java 17 / 21 (LTS)** | Main programming language for both the backend API and the QA automation suite. |
+| **Spring Boot 3.4** | Framework that lets us build reliable, structured REST APIs quickly. |
+| **Spring Security + JWT** | Protects every endpoint with encrypted login tokens (**JSON Web Tokens**) and logs out tokens server-side using a unique UUID (`jti`) revocation list. |
+| **BCrypt** | Scrambles passwords into irreversible hashes so plain passwords are never stored. |
+| **Spring Data JPA / Hibernate** | Safely talks to MySQL using Java objects and parameterized queries (blocks SQL injection). |
+| **Bean Validation** | Automatically rejects missing fields, invalid emails, and future dates with clear `400` errors. |
+| **Swagger / OpenAPI 3** | Auto-generates an interactive webpage (`/swagger-ui.html`) to view and try every API endpoint. |
+| **OpenPDF** | Generates real downloadable PDF laboratory certificates directly on the server. |
+
+### Database (Where Data Is Stored)
+| Tool | Plain-English Role |
+|---|---|
+| **MySQL 8.0** | Relational database with **13 connected tables**, primary keys, foreign keys, unique constraints, CHECK rules, and indexes. |
+| **H2 (optional local profile)** | Lightweight in-memory database so anyone can try the app locally without installing MySQL first. |
+
+### QA Automation & Testing (How We Verify Quality)
+| Tool | Plain-English Role |
+|---|---|
+| **Selenium WebDriver 4** | Opens a real Chrome browser (including headless mode in CI) to click, type, and verify screens just like a human tester. |
+| **Page Object Model (POM)** | Organizes Selenium code cleanly (one Java class per screen) so tests are easy to maintain when the UI changes. |
+| **TestNG** | Organizes tests into groups (`smoke`, `ui`, `api`, `db`, `security`), runs suites, and captures screenshots on failure. |
+| **Cucumber BDD** | Lets tests be written in plain English (`Given / When / Then`) so even non-coders can understand what is tested. |
+| **REST Assured** | Automatically tests backend API endpoints, status codes, JSON structure (JSON Schema), response time, and security rules. |
+| **Postman** | Manual API testing tool with a ready-made 12-request collection you can import and run. |
+| **Java JDBC + SQL** | Connects directly to MySQL to check for duplicate IDs, missing audit logs, orphan rows, and API-to-database accuracy. |
+| **Allure Reports** | Turns raw test results into a rich, visual HTML dashboard (published live to GitHub Pages!). |
+
+### DevOps (How It Builds & Runs Anywhere)
+| Tool | Plain-English Role |
+|---|---|
+| **Docker & Docker Compose** | Packages MySQL + Backend + Frontend into containers so the whole system runs with **one command**. |
+| **GitHub Actions (CI/CD)** | Automatically builds the app, starts a real MySQL 8 database, runs all 43 tests, and publishes the Allure Report on every push to `main`. |
 
 ---
 
-## 4. Architecture & Database ER Diagram
+## 5. Who Uses LabSure? (4 User Roles)
 
-Full diagrams are documented in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Security is enforced on **both** the frontend menus AND the backend API (so a user cannot bypass restrictions by typing a URL or calling an API directly):
+
+| Role | What They Can Do | What Is Blocked |
+|---|---|---|
+| **Administrator** | Everything: manage users, settings, register/edit/archive samples, assign technicians, view audit logs & dashboard | — |
+| **Laboratory Technician** | View assigned samples, start testing, enter results, submit panels for review | Cannot approve own results, register samples, or manage users |
+| **Reviewer** | Review submitted results, approve or reject (must give a reason), generate approved PDF reports, view audit logs | Cannot manage users or register samples |
+| **Viewer** | Read-only access to permitted samples and **approved** PDF reports | Cannot create, edit, assign, approve, or see audit logs |
+
+### Demo Accounts (For Testing Locally)
+*(Change passwords via `LABSURE_DEMO_*_PASSWORD` environment variables or disable seeding with `LABSURE_SEED_ENABLED=false` in production.)*
+
+| Role | Username | Password |
+|---|---|---|
+| Administrator | `admin` | `Admin@123` |
+| Technician 1 | `technician` | `Tech@123` |
+| Technician 2 | `technician2` | `Tech@123` |
+| Reviewer | `reviewer` | `Review@123` |
+| Viewer | `viewer` | `Viewer@123` |
+
+---
+
+## 6. How the Two Parts Fit Together
 
 ```mermaid
 flowchart LR
-    UI["React 18 + TypeScript<br/>Vite + Tailwind + Recharts"] -->|Axios + JWT| API["Spring Boot 3.4 API<br/>Security + JPA + OpenPDF"]
-    API -->|HikariCP / JDBC| DB[("MySQL 8.0<br/>13 Normalized Tables")]
-    SEL["Selenium 4 + TestNG<br/>Cucumber BDD + POM"] -->|Headless Chrome| UI
-    RA["REST Assured + JSON Schema<br/>Postman Collection"] -->|HTTP / JSON| API
-    JDBC["Java JDBC Validator<br/>20 SQL Queries"] -->|SQL Checks| DB
+    User["Human User / Browser"] --> UI["React 18 + TypeScript<br/>Frontend"]
+    UI -->|REST API + JWT| API["Spring Boot 3.4<br/>Backend"]
+    API -->|JPA / HikariCP| DB[("MySQL 8.0<br/>13 Tables")]
+
+    SEL["Selenium + TestNG<br/>+ Cucumber BDD"] -->|Tests UI| UI
+    RA["REST Assured +<br/>Postman"] -->|Tests API| API
+    JDBC["Java JDBC +<br/>20 SQL Queries"] -->|Checks DB| DB
+    SEL & RA & JDBC --> ALLURE["Allure HTML Report<br/>(GitHub Pages)"]
 ```
 
----
-
-## 5. Application Modules & Role-Based Access Control (RBAC)
-
-| Module | Route | Summary |
-|---|---|---|
-| Authentication | `/login` | BCrypt login, HS256 JWT issuance, server-side token revocation on logout |
-| Dashboard | `/` | Live DB KPIs, status distribution pie chart, monthly bar chart, technician workload, recent audit feed |
-| Samples | `/samples` | Search (code/name/client), filters (type/status/date), pagination, edit, soft-archive |
-| Register Sample | `/samples/register` | Auto-generated `LS-YYYY-NNNN` IDs, mandatory validation, duplicate `409` prevention |
-| Test Assignments | `/assignments` | Admin allocates samples to active technicians under test categories; Tech starts testing |
-| Test Results | `/results` | Parameter entry with auto `LOW/NORMAL/HIGH` flagging, non-numeric rejection, complete panel submission |
-| Approvals | `/approvals` | Segregated review queue; self-approval blocked; mandatory rejection reason (`422`) |
-| Laboratory Reports | `/reports` | Server-side OpenPDF certificates (`RPT-YYYY-NNNN`); Viewers see `APPROVED` reports only |
-| Audit Logs | `/audit-logs` | Searchable, paginated immutable event trail with JSON snapshots |
-| User Management | `/users` | Admin creates/updates accounts, roles, and activation status |
-| Settings | `/settings` | Live configuration (org name, ID prefixes, SLA turnaround, governance flags) |
-
-### Safe Portfolio Demo Accounts (Synthetic Only)
-Seeded automatically when `LABSURE_SEED_ENABLED=true`. Override passwords via environment variables (`LABSURE_DEMO_*_PASSWORD`) or disable seeding in production (`LABSURE_SEED_ENABLED=false`).
-
-| Role | Username | Email | Default Demo Password |
-|---|---|---|---|
-| **Administrator** | `admin` | `admin@labsure.demo` | `Admin@123` |
-| **Technician** | `technician` | `tech@labsure.demo` | `Tech@123` |
-| **Technician 2** | `technician2` | `tech2@labsure.demo` | `Tech@123` |
-| **Reviewer** | `reviewer` | `reviewer@labsure.demo` | `Review@123` |
-| **Viewer** | `viewer` | `viewer@labsure.demo` | `Viewer@123` |
+Full ER diagrams and workflow diagrams live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
-## 6. Repository Structure
+## 7. Verified Automated Test Results
+
+Every push to `main` runs all 5 test suites in [GitHub Actions Run #52701789615](https://github.com/Sowmya14aa/labsure-lims-qa-automation/actions/runs/52701789615) against a **real MySQL 8.0 container** and **headless Google Chrome**:
+
+| Test Layer | Tool Used | Tests Run | Passed | Failed | CI Duration |
+|---|---|---:|---:|---:|---:|
+| Backend Integration | Spring Boot `MockMvc` + JUnit 5 | 5 | 5 | 0 | ~11 s |
+| API Contract & Security | REST Assured + JSON Schema | 11 | 11 | 0 | 4.20 s |
+| Database Integrity & Reconciliation | Java JDBC + **MySQL 8.0** | 6 | 6 | 0 | 1.90 s |
+| End-to-End UI Automation | Selenium 4 + TestNG (Headless Chrome) | 13 | 13 | 0 | 37.13 s |
+| BDD Acceptance Scenarios | Cucumber 7 (5 `.feature` files) | 8 | 8 | 0 | 13.15 s |
+| **Total Verified** | | **43** | **43** | **0** | **100% Pass** |
+
+Plus:
+- **65 detailed manual test cases** in [docs/TEST_CASES.md](docs/TEST_CASES.md)
+- **20 SQL validation queries** in [database/validation_queries.sql](database/validation_queries.sql) (`INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN`, `GROUP BY`, `HAVING`, subqueries, duplicates, orphan checks, segregation-of-duties checks)
+- **12-request Postman collection** in [postman/](postman/)
+- **5 real bugs discovered, documented, fixed, and retested** in [docs/BUG_REPORTS.md](docs/BUG_REPORTS.md) — including `BUG-005`, where our CI runner caught a real same-second JWT collision during concurrent session logout!
+
+---
+
+## 8. Folder Structure
 
 ```
 labsure-lims-qa-automation/
-├── .github/workflows/labsure-ci-cd.yml   # Quality-gated CI/CD + MySQL 8 + Allure Pages
-├── backend/                              # Spring Boot 3.4 REST API + Dockerfile + integration tests
-├── frontend/                             # React 18 + TypeScript + Vite + Nginx Dockerfile + vercel.json
+├── .github/workflows/labsure-ci-cd.yml   # Automated build + MySQL 8 + E2E QA + Allure deploy
+├── backend/                              # Spring Boot 3.4 REST API + Dockerfile
+├── frontend/                             # React 18 + TypeScript UI + Nginx Dockerfile + vercel.json
 ├── database/                             # schema.sql, seed.sql, validation_queries.sql (20 queries)
 ├── qa-automation/                        # Independent Java QA Automation Framework (Maven)
-│   ├── src/main/java/com/labsure/qa/     # ConfigManager, DriverFactory, ApiClient, DatabaseManager, POM pages
-│   └── src/test/java/com/labsure/qa/     # UI (TestNG), API (REST Assured), DB (JDBC), Cucumber BDD tests
-├── postman/                              # Collection + Local/Prod environments + guide
-├── docs/                                 # SRS, Test Plan, 65 Test Cases, RTM, Bugs, Methodologies, Interview Prep
-├── docker-compose.yml                    # MySQL 8 + Backend + Frontend orchestrated stack
-├── render.yaml                           # Ready-to-use Render Blueprint
-└── .env.example                          # Placeholders only (no secrets)
+│   ├── src/main/java/com/labsure/qa/     # ConfigManager, DriverFactory, ApiClient, DatabaseManager, Page Objects
+│   └── src/test/java/com/labsure/qa/     # UI, API, DB, and Cucumber BDD tests + JSON schemas + feature files
+├── postman/                              # Postman collection + environments + runner guide
+├── docs/                                 # SRS, Test Plan, 65 Test Cases, RTM, Bugs, Interview Prep, Screenshots
+├── docker-compose.yml                    # Run MySQL 8 + Backend + Frontend together
+├── render.yaml                           # Ready-to-deploy Render blueprint
+└── .env.example                          # Placeholder environment variables (zero secrets committed)
 ```
 
 ---
 
-## 7. Quick Start Commands
+## 9. How to Run Locally (Step by Step)
 
-### Option A: Docker Compose (Recommended Full Stack with MySQL 8)
+### Option 1: Docker Compose (Easiest Full Stack with MySQL 8)
 ```bash
 cp .env.example .env
-# Edit .env with strong values
+# Edit .env and set your own strong local passwords and JWT_SECRET
 docker compose up --build
 ```
-- Frontend: `http://localhost:3000`
-- Backend API: `http://localhost:8080/api/health`
+Open:
+- Frontend UI: `http://localhost:3000`
+- Backend Health: `http://localhost:8080/api/health`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 
-### Option B: Local Development (Backend + Frontend)
+### Option 2: Run Manually Without Docker (Zero MySQL Setup Using H2 Profile)
 ```bash
-# Backend (MySQL 8 default, or add -Dspring-boot.run.profiles=h2 for zero-setup local mode)
+# Terminal 1 — Backend
 cd backend
 mvn clean test
 mvn spring-boot:run -Dspring-boot.run.profiles=h2
 
-# Frontend (separate terminal)
+# Terminal 2 — Frontend
 cd frontend
 npm install
 npm run dev
 ```
+Open `http://localhost:5173`.
 
-### Option C: Run Independent QA Automation Suites
+### Option 3: Run the Independent QA Automation Suites
 ```bash
 cd qa-automation
 
-# REST Assured API suite (with JSON Schema validation)
+# 1. API tests (REST Assured + JSON Schema)
 mvn test -DsuiteXmlFile=testng-api.xml -Dapi.base.url=http://localhost:8080/api
 
-# Selenium WebDriver + TestNG UI suite (headless Chrome)
+# 2. UI tests (Selenium + TestNG in headless Chrome)
 mvn test -DsuiteXmlFile=testng-ui.xml -Dbase.url=http://localhost:5173 -Dheadless=true
 
-# Cucumber BDD suite
+# 3. BDD tests (Cucumber feature files)
 mvn test -DsuiteXmlFile=testng-bdd.xml -Dbase.url=http://localhost:5173 -Dheadless=true
 
-# JDBC Database integrity & reconciliation suite (MySQL 8)
-mvn test -DsuiteXmlFile=testng-db.xml -Ddb.url=jdbc:mysql://localhost:3306/labsure_lims -Ddb.user=labsure_user -Ddb.password=<PASS>
+# 4. Database tests (Java JDBC against MySQL 8)
+mvn test -DsuiteXmlFile=testng-db.xml -Ddb.url=jdbc:mysql://localhost:3306/labsure_lims -Ddb.user=labsure_user -Ddb.password=YOUR_PASSWORD
 
-# Generate & open Allure report
+# 5. Build visual Allure Report
 mvn allure:report
 ```
 
 ---
 
-## 8. QA Documentation Suite
+## 10. All QA & Engineering Documentation
 
-- [System Architecture & ER Diagram](docs/ARCHITECTURE.md)
-- [Software Requirements Specification (SRS)](docs/SRS.md)
-- [Test Plan (IEEE 829 Aligned)](docs/TEST_PLAN.md)
-- [65 Detailed Manual Test Cases](docs/TEST_CASES.md)
-- [Requirement Traceability Matrix (RTM)](docs/RTM.md)
-- [Actual Defect Reports](docs/BUG_REPORTS.md) & [Template](docs/BUG_REPORT_TEMPLATE.md)
-- [Testing Methodologies (16 Techniques)](docs/TESTING_METHODOLOGIES.md)
-- [API Testing Documentation](docs/API_TESTING_DOCS.md) & [Postman Guide](postman/POSTMAN_GUIDE.md)
-- [Database Testing Documentation](docs/DATABASE_TESTING_DOCS.md) & [20 SQL Queries](database/validation_queries.sql)
-- [Regression Checklist](docs/REGRESSION_CHECKLIST.md) & [Exploratory Charters](docs/EXPLORATORY_TESTING_CHARTER.md)
-- [Interview Preparation Guide & Resume Bullets](docs/INTERVIEW_PREP.md)
+| Document | What It Covers |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture, workflow state machine, JWT sequence diagram, ER diagram |
+| [docs/SRS.md](docs/SRS.md) | Complete functional & non-functional requirements |
+| [docs/TEST_PLAN.md](docs/TEST_PLAN.md) | IEEE 829-aligned test strategy, scope, entry/exit criteria, quality gates |
+| [docs/TEST_CASES.md](docs/TEST_CASES.md) | 65 manual test cases across all modules |
+| [docs/RTM.md](docs/RTM.md) | Requirement Traceability Matrix linking requirements to tests |
+| [docs/BUG_REPORTS.md](docs/BUG_REPORTS.md) | 5 real defects found, fixed, and retested (plus [template](docs/BUG_REPORT_TEMPLATE.md)) |
+| [docs/TEST_EXECUTION_REPORT.md](docs/TEST_EXECUTION_REPORT.md) | Exact verified local & CI/CD execution logs |
+| [docs/TEST_SUMMARY_REPORT.md](docs/TEST_SUMMARY_REPORT.md) | Final release-readiness verdict and coverage metrics |
+| [docs/TESTING_METHODOLOGIES.md](docs/TESTING_METHODOLOGIES.md) | How 16 testing types (BVA, EP, smoke, regression, etc.) apply to LabSure |
+| [docs/API_TESTING_DOCS.md](docs/API_TESTING_DOCS.md) | Endpoint contracts, status codes, and example JSON payloads |
+| [docs/DATABASE_TESTING_DOCS.md](docs/DATABASE_TESTING_DOCS.md) | SQL integrity invariants and JDBC validation guide |
+| [docs/REGRESSION_CHECKLIST.md](docs/REGRESSION_CHECKLIST.md) | Release regression checklist |
+| [docs/EXPLORATORY_TESTING_CHARTER.md](docs/EXPLORATORY_TESTING_CHARTER.md) | Exploratory testing missions & heuristics |
+| [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md) | 2-minute project pitch, resume bullets, and 20 interview Q&As |
 
 ---
 
-## 9. Known Limitations & Future Enhancements
-- In-memory JWT revocation list (`TokenRevocationService`) is single-node; multi-replica production deployments should move revocation tracking to Redis.
-- Optional H2 profile is provided for zero-setup demos/unit tests; production & CI always use MySQL 8.0.
-- Planned enhancements: Flyway versioned database migrations, parallel Selenium Grid cross-browser execution, k6 performance tests, and email notifications on approval/rejection.
+## 11. Known Limitations & Future Improvements
+- **JWT logout list** is stored in memory (good for single-server demos; multi-server production apps should store revoked tokens in Redis).
+- **Live cloud deployment** (Railway / Vercel / Render) requires connecting your own hosting account — Dockerfiles, `render.yaml`, and `frontend/vercel.json` are already prepared.
+- **Planned upgrades:** Flyway versioned DB migrations, parallel Selenium Grid cross-browser testing, k6 load testing, and email notifications on sample approval/rejection.
